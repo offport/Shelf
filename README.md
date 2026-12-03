@@ -12,6 +12,25 @@ one series is the frame around them.
   number, a reading-status button (To read, Reading, Finished) and previous / next. It takes its background, text
   colour and accent from the book it sits in, so it never clashes, and it is the same strip everywhere.
 
+**Live → https://offport.github.io/shelf/**
+
+## Screenshots
+
+The shelf: each book is a cover in its own colours, with search, status and tag filters above.
+
+<p><img src="screenshots/shelf.png" width="640" alt="The shelf: book covers with search, reading status and tag filters"> <img src="screenshots/phone.png" width="213" alt="The shelf at phone width"></p>
+
+Inside a book, the Shelf bar runs along the top in that book's colours: back to the shelf, the book's number,
+reading status, and previous / next.
+
+![A book open under the Shelf bar: the Atomic Habits guide](screenshots/book.png)
+
+The Extras tab holds what is not a book, in the same layout.
+
+![The Extras tab with two guides](screenshots/extras.png)
+
+## Reading
+
 No server and no build step for reading: open `index.html`. Each file in `books/` is still one self-contained page
 that opens on its own. Reading status is kept in the browser (`localStorage`), so it is shared between the shelf
 and the books when the folder is served over http; opened straight from disk, some browsers keep it per file.
