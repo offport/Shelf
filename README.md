@@ -12,7 +12,7 @@ one series is the frame around them.
   number, a reading-status button (To read, Reading, Finished) and previous / next. It takes its background, text
   colour and accent from the book it sits in, so it never clashes, and it is the same strip everywhere.
 
-**Live → https://offport.github.io/shelf/**
+**Live → https://offport.github.io/Shelf/**
 
 ## Screenshots
 
