@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>How to Live in a Simulation · Shelf</title>
+<!-- library:head -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230a0e13%22/%3E%3Cg fill=%22%233ddc97%22 transform=%22translate%284 4%29%22%3E%3Cpath d=%22M5 2H22V4.6H4.6V10.7H19a3 3 0 0 1 3 3V19a3 3 0 0 1-3 3H2V19.4H19.4V13.3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z%22/%3E%3Cpath d=%22M6 6h2.2v5H6zM9.3 7h2v4h-2zM12.9 11.2L11.8 6.9l1.95-.5 1.1 4.3zM15.8 14.7h2.2v5h-2.2zM12.7 15.7h2v4h-2zM11.1 19.9l1.1-4.3-1.95-.5-1.1 4.3z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0a0e13">
+<meta name="library:id" content="how-to-live-in-a-simulation">
+<!-- /library:head -->
+
+<style>:root{--bg:#0a0e13;--panel:#111922;--ink:#e4efe8;--ink2:#b7c6be;--mut:#7d9087;--line:#22313f;--acc:#3ddc97;--acc2:#f0c33c;--hd:#05080b;--hdt:#e4efe8;--navbg:rgba(10,14,19,.95);--notebg:#17220f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;margin:0}
+header{margin:0 -16px;background:var(--hd);color:var(--hdt);padding:28px 20px 22px;text-align:center;border-bottom:6px solid var(--acc2)}
+header small{letter-spacing:.28em;font-size:11px;text-transform:uppercase;font-weight:700;opacity:.85}
+header h1{font-size:clamp(32px,9.5vw,50px);line-height:1.06;margin:6px 0}
+header p{margin:6px auto 0;max-width:470px;font-size:15px;opacity:.9}
+nav{position:sticky;top:0;z-index:9;margin:0 -16px;background:var(--navbg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.sec{padding-top:34px}.sec>small{display:block;letter-spacing:.24em;font-size:11px;color:var(--acc);text-transform:uppercase;font-weight:700}
+.sec>h2{font-size:26px;line-height:1.2;margin:2px 0 8px}.lead{margin:0 0 14px;color:var(--ink2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel p{margin:6px 0}
+.scene{border-radius:10px;overflow:hidden;border:2px solid var(--ink);background:#f1ede2}.scene svg{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:620px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:12px;padding:8px 8px 10px;text-align:left;display:block;width:100%}
+.card .scene{border-width:1.5px}.card h3{font-size:16px;margin-top:8px}.card small{color:var(--mut);font-size:13px;line-height:1.3;display:block}
+.card .x{display:none;font-size:14.5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.card.open .x{display:block}
+.card.wide{grid-column:1/-1}
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden}
+.acc>button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px}
+.acc h3{font-size:16.5px}.acc small{display:block;font-family:-apple-system,sans-serif;font-weight:400;color:var(--mut);font-size:13px}
+.acc .pm{font-size:20px;color:var(--mut)}.acc .body{display:none;padding:0 14px 14px;font-size:15.5px}
+.acc.open .body{display:block}.acc.open .pm{transform:rotate(45deg)}.acc .body p{margin:6px 0}.acc ul{margin:6px 0;padding-left:20px}.acc li{margin:5px 0}
+.no{font-family:Georgia,serif;font-size:20px;color:var(--acc);min-width:26px;text-align:center;font-weight:700}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 7px;color:#fff;background:#2f6f6a}.tag.r{background:#b3384a}.tag.g{background:#8a6a1a}
+.note{border-left:4px solid var(--acc2);background:var(--notebg);padding:9px 12px;border-radius:0 8px 8px 0;font-size:14.5px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--ink);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hs{cursor:pointer}.hs circle.d{fill:var(--acc);stroke:#fff;stroke-width:2.5}.hs.seen circle.d{fill:#2f6f6a}.hs text{fill:#fff;font:700 12px sans-serif;text-anchor:middle;pointer-events:none}
+.hs .r{fill:none;stroke:var(--acc);stroke-width:2;animation:pu 2.2s ease-out infinite}@keyframes pu{0%{r:9;opacity:.8}100%{r:22;opacity:0}}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<!-- library:bar — added by tools/shelve.py; the original file is in originals/ -->
+<div id="library-bar" role="navigation" aria-label="Shelf" class="" style="display:block;flex:none;--lib-bg:var(--bg);--lib-accent:var(--acc);"><template shadowrootmode="open"><style>:host{display:block;flex:none;position:relative;font:500 12.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:inherit;background:var(--lib-bg,transparent);-webkit-text-size-adjust:100%}
+:host(.lib-sticky){position:sticky;top:0;z-index:50}
+*{box-sizing:border-box}
+.bar{display:flex;align-items:center;gap:4px;height:38px;padding:0 8px 0 6px;max-width:100%;
+  border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer;border-radius:6px;
+  display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 8px;-webkit-tap-highlight-color:transparent}
+a:hover,button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+:focus-visible{outline:2px solid var(--lib-accent,currentColor);outline-offset:1px}
+.home svg{width:18px;height:18px;fill:var(--lib-accent,currentColor);flex:none}
+.home b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.no{opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:9px;margin-left:1px;
+  border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);line-height:16px}
+.sp{flex:1}
+.status i{width:11px;height:11px;border-radius:50%;border:1.6px solid currentColor;flex:none;opacity:.75}
+.status[data-s="reading"] i{background:linear-gradient(90deg,var(--lib-accent,currentColor) 50%,transparent 50%);border-color:var(--lib-accent,currentColor);opacity:1}
+.status[data-s="finished"] i{background:var(--lib-accent,currentColor);border-color:var(--lib-accent,currentColor);opacity:1}
+.step{width:30px;padding:0;justify-content:center;font-size:17px;line-height:1}
+.step[aria-disabled="true"]{opacity:.28;pointer-events:none}
+@media (max-width:400px){.no span{display:none}.home b{letter-spacing:.14em}}
+@media (max-width:330px){.status span{display:none}}</style><div class="bar"><a class="home" href="../index.html#how-to-live-in-a-simulation" title="Back to the shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H22V4.6H4.6V10.7H19a3 3 0 0 1 3 3V19a3 3 0 0 1-3 3H2V19.4H19.4V13.3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z"/><path d="M6 6h2.2v5H6zM9.3 7h2v4h-2zM12.9 11.2L11.8 6.9l1.95-.5 1.1 4.3zM15.8 14.7h2.2v5h-2.2zM12.7 15.7h2v4h-2zM11.1 19.9l1.1-4.3-1.95-.5-1.1 4.3z"/></svg><b>Shelf</b></a><span class="no" title="No. 3 of 3">No. 3<span> of 3</span></span><span class="sp"></span><button class="status" type="button" data-s="none"><i></i><span>To read</span></button><a class="step" href="overman-and-overself-illustrated.html" title="Previous: Overman and Overself" aria-label="Previous: Overman and Overself">‹</a><a class="step" aria-disabled="true" aria-label="Nothing next">›</a></div></template></div>
+<script>(function(){
+  var B={"id": "how-to-live-in-a-simulation"}, host=document.getElementById("library-bar"); if(!host) return;
+  var root=host.shadowRoot; if(!root){var t=host.querySelector("template"); root=host.attachShadow({mode:"open"}); if(t){root.appendChild(t.content); t.remove();}}
+  var KEY="library.v1", LAB={none:"To read",reading:"Reading",finished:"Finished"}, NEXT={none:"reading",reading:"finished",finished:"none"};
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.books) return s;}catch(e){} return {books:{}};}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  var btn=root.querySelector(".status");
+  function draw(){var st=(load().books[B.id]||{}).status||"none"; btn.dataset.s=st; btn.querySelector("span").textContent=LAB[st];
+    btn.setAttribute("aria-label","Reading status: "+LAB[st]+". Press to change.");}
+  var s=load(), me=s.books[B.id]||(s.books[B.id]={}); me.opened=Date.now(); save(s); draw();
+  btn.addEventListener("click",function(){var s=load(), me=s.books[B.id]||(s.books[B.id]={}); me.status=NEXT[me.status||"none"]; me.opened=Date.now(); save(s); draw();});
+  addEventListener("storage",function(e){if(e.key===KEY) draw();});
+})();</script>
+<!-- /library:bar -->
+<div class="wrap">
+<style>body{background-image:linear-gradient(rgba(61,220,151,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,151,.045) 1px,transparent 1px);background-size:30px 30px}
+header h1{color:var(--acc);text-shadow:0 0 22px rgba(61,220,151,.35)}.scene{border-color:var(--acc)}.note{color:var(--ink2)}.note b{color:var(--acc2)}
+.acc h3,.card h3,.panel h3{color:#fff}.btn{color:#04120a}.chip{border-color:var(--line);color:var(--ink2)}.chip.on{color:#04120a}
+.step{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.step b{font-family:Georgia,serif;font-size:26px;color:var(--acc);text-align:center}.step p{margin:0;font-size:15.5px}
+input[type=range]{width:100%;accent-color:var(--acc)}.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-weight:600}
+.big{font-family:Georgia,serif;font-size:54px;color:var(--acc);font-weight:700;line-height:1.1;text-align:center}
+.sec{scroll-margin-top:18px}footer a{color:var(--acc)}.grid{align-items:start}#rgrid{grid-template-columns:1fr}@media(min-width:620px){#rgrid{grid-template-columns:1fr 1fr}}</style>
+<header><small>Robin Hanson · 2001</small><h1>How to Live in a Simulation</h1><p>An economist takes the simulation idea seriously for one question only: if it might be true, what should you do differently?</p></header>
+<nav><a href="#idea">The idea</a><a href="#arg">The argument</a><a href="#kind">What kind of simulation</a><a href="#recs">Seven rules</a><a href="#dial">How much weight</a><a href="#cav">Caveats</a><a href="#crit">Objections</a></nav>
+
+<section class="sec" id="idea"><small>Start here</small><h2>The idea in one minute</h2>
+<p class="lead">Most writing on this topic asks whether we live in a simulation. Hanson skips that and asks a practical question: given that you cannot rule it out, how should the possibility change your choices?</p>
+<div class="panel"><p><b>His answer in one sentence.</b> All else equal, care a bit less about the far future and about distant people, live more for today, help your world look like it is heading somewhere rich, get close to pivotal events, be entertaining, be praiseworthy, and keep the famous people near you happy and interested in you.</p>
+<p><b>The tone.</b> It reads as a straight-faced piece of economics. He takes a strange premise, assumes people in the future behave roughly as people do now, and follows the incentives.</p></div>
+<div class="note"><b>Where it comes from.</b> Robin Hanson is an economist at George Mason University. He first posted the essay in March 2001, and it was published that year in the Journal of Evolution and Technology. That is two years before Nick Bostrom's better-known paper arguing that we may well be simulated. When Hanson shared it he said he had never seen anyone take the idea seriously enough to ask how to live if it were true.</div></section>
+
+<section class="sec" id="arg"><small>The reasoning</small><h2>The argument in five steps</h2>
+<div class="panel" id="steps"></div>
+<div class="note"><b>What he means by "should".</b> Nothing lofty. He means getting more of what people ordinarily want: to live longer, avoid pain, see good things happen to others, be well thought of, and have some influence. He assumes no deeper moral standard.</div></section>
+
+<section class="sec" id="kind"><small>The hinge of the essay</small><h2>What kind of simulation would it be?</h2>
+<p class="lead">Everything depends on this. Hanson guesses by looking at the simulations people make today (stories, films, games, role-play) and asking what future people would make with far more computing power. Tap a card.</p>
+<div class="grid" id="kgrid"></div>
+<div class="panel" style="margin-top:12px"><h3 style="font-size:18px">Try it: detail falls off with distance</h3><p style="font-size:14.5px;color:var(--ink2)">A cheap simulation spends its effort where the attention is. Drag to move away from the person at the centre.</p>
+<div class="scene" id="dscene"></div><input type="range" id="ds" min="0" max="3" step="1" value="0" aria-label="Distance from the centre"><div class="ends"><span>At the centre</span><span>Far away</span></div><p id="dtxt" style="font-size:15px;min-height:70px"></p></div></section>
+
+<section class="sec" id="recs"><small>The practical part</small><h2>Seven rules, and the reasoning behind each</h2><p class="lead">Each follows from a guess about what simulators want. Tap a card for the reasoning and the catch.</p><div class="grid" id="rgrid"></div></section>
+
+<section class="sec" id="dial"><small>My addition</small><h2>How much weight should it get?</h2><p class="lead">Hanson's point is proportional: the more likely you think it is, the more it should count. He gives no number. The bands below are my own illustration of that idea.</p>
+<div class="panel"><div class="big" id="pv">5%</div><input type="range" id="ps" min="0" max="100" value="5" aria-label="Your probability"><div class="ends"><span>No chance</span><span>Certain</span></div><h3 id="pt" style="font-size:19px;margin-top:10px"></h3><p id="pp" style="font-size:15.5px;min-height:96px"></p></div></section>
+
+<section class="sec" id="cav"><small>His own limits</small><h2>Caveats Hanson gives</h2><div id="cavlist"></div></section>
+<section class="sec" id="crit"><small>A fair hearing</small><h2>Strengths and objections</h2><div id="clist"></div></section>
+<footer><p>A summary in my own words of Robin Hanson's essay, with no quotations. The illustrations, the detail slider, the probability bands and the objections section are mine. Read the original: <a href="https://mason.gmu.edu/~rhanson/Lifeinsim.html" target="_blank" rel="noopener">How To Live In A Simulation</a>.</p>
+<p>Other sources: <a href="https://diyhpl.us/~bryan/irc/extropians/extracted-extropians-archive/archive/0103/79425.html" target="_blank" rel="noopener">Hanson's original announcement</a> · <a href="https://events.foresight.org/essay_considers_how_to_live_in_a_vr_simulation/" target="_blank" rel="noopener">Foresight note on publication</a> · <a href="https://philosophynow.org/issues/139/A_Survival_Guide_for_Living_in_the_Simulation" target="_blank" rel="noopener">Philosophy Now, A Survival Guide for Living in the Simulation</a></p></footer>
+</div><script>
+/* =====================  character builder, 200 x 250  ===================== */
+const INK="#22252b", SKIN={a:"#f3cfae",b:"#e0aa80",c:"#b97d54",d:"#8a5636",e:"#f8dcc6"};
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return "#"+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("");};
+function arm(sx,sy,p,col,skin,short){
+  const [ex,ey,hx,hy]=p; let s=`<path d="M${sx},${sy} L${ex},${ey} L${hx},${hy}" fill="none" stroke="${short?skin:col}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(short) s+=`<path d="M${sx},${sy} L${(sx*.45+ex*.55).toFixed(1)},${(sy*.45+ey*.55).toFixed(1)}" stroke="${col}" stroke-width="14.5" stroke-linecap="round"/>`;
+  return s+`<circle cx="${hx}" cy="${hy}" r="7.6" fill="${skin}"/>`;
+}
+function leg(sx,p,col,shoe,dir,skinLeg){
+  const [kx,ky,fx,fy]=p;
+  return `<path d="M${sx},170 L${kx},${ky} L${fx},${fy}" fill="none" stroke="${skinLeg||col}" stroke-width="${skinLeg?12:16}" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="${fx+dir*4}" cy="${fy+6}" rx="12" ry="6.5" fill="${shoe}"/>`;
+}
+const HAIR={
+ short:c=>["",`<path d="M73,68 q-3,-36 27,-36 q30,0 27,36 q-5,-16 -27,-17 q-22,1 -27,17z" fill="${c}"/>`],
+ side:c=>["",`<path d="M73,72 q-4,-40 27,-40 q32,0 27,40 q-3,-14 -12,-20 q-20,8 -37,2 q-4,6 -5,18z" fill="${c}"/>`],
+ slick:c=>["",`<path d="M73,66 q-2,-36 27,-36 q29,0 27,36 q-4,-12 -10,-17 q-17,-6 -34,0 q-6,5 -10,17z" fill="${c}"/><path d="M84,40 q16,-6 32,0" fill="none" stroke="${shade(c,1.5)}" stroke-width="1.5" opacity=".6"/>`],
+ spiky:c=>["",`<path d="M73,68 l-3,-18 l10,6 l0,-18 l11,10 l6,-18 l8,16 l12,-12 l1,16 l11,-6 l-2,24 q-5,-14 -27,-15 q-22,1 -27,15z" fill="${c}"/>`],
+ curly:c=>["",`<g fill="${c}"><circle cx="78" cy="52" r="10"/><circle cx="90" cy="42" r="11"/><circle cx="104" cy="39" r="11"/><circle cx="117" cy="45" r="10"/><circle cx="124" cy="56" r="8"/><circle cx="75" cy="62" r="7"/></g>`],
+ afro:c=>[`<circle cx="100" cy="56" r="40" fill="${c}"/>`,`<path d="M75,66 q4,-22 25,-22 q21,0 25,22 q-10,-10 -25,-10 q-15,0 -25,10z" fill="${c}"/>`],
+ long:c=>[`<path d="M70,72 q-4,-42 30,-42 q34,0 30,42 l4,50 q-34,12 -68,0z" fill="${c}"/>`,`<path d="M74,70 q0,-34 26,-34 q26,0 26,34 q-8,-18 -22,-22 q-16,10 -30,22z" fill="${c}"/>`],
+ bob:c=>[`<path d="M69,72 q-4,-42 31,-42 q35,0 31,42 l1,22 q-32,10 -64,0z" fill="${c}"/>`,`<path d="M74,68 q2,-30 26,-30 q24,0 26,30 q-12,-12 -52,-8z" fill="${c}"/>`],
+ bun:c=>[`<circle cx="100" cy="30" r="12" fill="${c}"/>`,`<path d="M73,68 q-3,-34 27,-34 q30,0 27,34 q-6,-16 -27,-16 q-21,0 -27,16z" fill="${c}"/>`],
+ pony:c=>[`<path d="M122,48 q26,2 22,36 q-2,22 -14,34 q4,-22 -2,-38 q-4,-16 -12,-20z" fill="${c}"/>`,`<path d="M73,70 q-4,-38 27,-38 q31,0 27,38 q-6,-18 -18,-22 q-18,10 -36,22z" fill="${c}"/>`],
+ buzz:c=>["",`<path d="M74,64 q0,-30 26,-30 q26,0 26,30 q-6,-16 -26,-16 q-20,0 -26,16z" fill="${c}" opacity=".85"/>`]
+};
+function face(f={}){
+  const d=INK, b=f.brow||"soft", e=f.eyes||"dot", m=f.mouth||"smile"; let s="";
+  s+={soft:`<path d="M84,61 q6,-3 12,0 M104,61 q6,-3 12,0"`,flat:`<path d="M84,61 h12 M104,61 h12"`,down:`<path d="M84,59 l12,3 M116,59 l-12,3"`,up:`<path d="M84,59 q6,-5 12,-1 M104,58 q6,-4 12,1"`,quirk:`<path d="M84,62 h12 M104,57 q6,-4 12,0"`}[b]+` fill="none" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>`;
+  s+={dot:`<circle cx="90" cy="70" r="2.8" fill="${d}"/><circle cx="110" cy="70" r="2.8" fill="${d}"/>`,
+      wide:`<circle cx="90" cy="70" r="4.2" fill="#fff"/><circle cx="110" cy="70" r="4.2" fill="#fff"/><circle cx="90.6" cy="70.4" r="2.5" fill="${d}"/><circle cx="110.6" cy="70.4" r="2.5" fill="${d}"/>`,
+      smile:`<path d="M85.5,71 q4.5,-5 9,0 M105.5,71 q4.5,-5 9,0" fill="none" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>`,
+      lash:`<circle cx="90" cy="70" r="2.8" fill="${d}"/><circle cx="110" cy="70" r="2.8" fill="${d}"/><path d="M85,67 l-3,-2 M115,67 l3,-2" stroke="${d}" stroke-width="1.8" stroke-linecap="round"/>`}[e];
+  s+=`<path d="M100,73 q3,5 -1,7" fill="none" stroke="#0002" stroke-width="2" stroke-linecap="round"/>`;
+  s+={smile:`<path d="M92,83 q8,6 16,0" fill="none" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>`,
+      soft:`<path d="M94,84 q6,3.5 12,0" fill="none" stroke="${d}" stroke-width="2.2" stroke-linecap="round"/>`,
+      flat:`<path d="M94,85 h12" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>`,
+      smirk:`<path d="M93,85 q7,2 14,-3" fill="none" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>`,
+      grin:`<path d="M90,81 q10,13 20,0z" fill="${d}"/><path d="M93,82.5 h14" stroke="#fff" stroke-width="2.6"/>`,
+      o:`<ellipse cx="100" cy="85" rx="4" ry="5" fill="${d}"/>`}[m];
+  if(f.blush) s+=`<circle cx="82" cy="78" r="5" fill="#e8766b" opacity=".32"/><circle cx="118" cy="78" r="5" fill="#e8766b" opacity=".32"/>`;
+  return s;
+}
+function torso(o){
+  const t=o.top, sh=shade(t,.8), st=o.style||"tee"; let s="";
+  const base=c=>`<path d="M76,105 q24,-9 48,0 l6,62 q-30,9 -60,0z" fill="${c}"/>`;
+  const shadow=`<path d="M104,101 q12,0 20,4 l6,62 q-13,4 -26,5z" fill="#000" opacity=".08"/>`;
+  if(st==="dress") return `<path d="M76,105 q24,-9 48,0 l5,40 l15,58 q-44,11 -88,0 l15,-58z" fill="${t}"/><path d="M104,101 q12,0 20,4 l5,40 l15,58 q-20,5 -40,6z" fill="#000" opacity=".08"/>`+(o.belt?`<path d="M72,144 q28,7 56,0 v7 q-28,7 -56,0z" fill="${o.belt}"/>`:"");
+  if(st==="coat"){ s=base(o.inner||"#f4f1ea")+`<path d="M76,105 q10,-5 19,-5 l-3,100 h-24z" fill="${t}"/><path d="M124,105 q-10,-5 -19,-5 l3,100 h24z" fill="${t}"/><path d="M108,100 l3,100 h21 l-8,-95z" fill="#000" opacity=".08"/><path d="M95,100 l-6,24 M105,100 l6,24" stroke="${sh}" stroke-width="2.5" stroke-linecap="round"/>`; return s; }
+  s=base(st==="jacket"||st==="vest"||st==="overalls"||st==="shirt"?(o.inner||"#f4f1ea"):t);
+  if(st==="suit") s+=`<path d="M91,100 l9,26 l9,-26z" fill="#fbfaf7"/><path d="M98,104 h4 l2.5,20 l-4.5,6 l-4.5,-6z" fill="${o.tie||"#b3262e"}"/><path d="M91,100 l9,26 M109,100 l-9,26" stroke="${sh}" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="144" r="1.8" fill="${sh}"/><circle cx="100" cy="156" r="1.8" fill="${sh}"/>`;
+  if(st==="shirt") s+=`<path d="M90,100 l10,9 l10,-9 l3,8 l-13,6 l-13,-6z" fill="${shade(o.inner||"#f4f1ea",.9)}"/><path d="M98,108 h4 l3,34 l-5,7 l-5,-7z" fill="${o.tie||t}"/><path d="M100,150 v20" stroke="#0001" stroke-width="2"/>`;
+  if(st==="jacket") s+=`<path d="M76,105 q9,-5 17,-5 l-5,68 q-8,0 -18,-1z" fill="${t}"/><path d="M124,105 q-9,-5 -17,-5 l5,68 q8,0 18,-1z" fill="${t}"/><path d="M93,100 l-4,22 M107,100 l4,22" stroke="${sh}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if(st==="vest") s+=`<path d="M78,105 q8,-4 14,-5 l8,30 l8,-30 q6,1 14,5 l5,62 q-27,8 -54,0z" fill="${t}"/><path d="M98,106 h4 l2,16 l-4,5 l-4,-5z" fill="${o.tie||"#8f2f25"}"/><circle cx="100" cy="142" r="1.8" fill="${sh}"/><circle cx="100" cy="154" r="1.8" fill="${sh}"/>`;
+  if(st==="overalls") s+=`<path d="M86,122 h28 l10,46 q-24,7 -48,0z" fill="${t}"/><path d="M88,122 l-5,-18 M112,122 l5,-18" stroke="${t}" stroke-width="6" stroke-linecap="round"/><circle cx="88" cy="124" r="2.4" fill="#e6c25a"/><circle cx="112" cy="124" r="2.4" fill="#e6c25a"/><rect x="92" y="132" width="16" height="12" rx="2" fill="${sh}"/>`;
+  if(st==="hoodie") s+=`<path d="M86,146 h28 l4,16 h-36z" fill="${sh}"/><path d="M95,104 v16 M105,104 v16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+  if(st==="turtle") s+=`<rect x="88" y="91" width="24" height="15" rx="6" fill="${t}"/><path d="M88,99 h24" stroke="${sh}" stroke-width="1.5"/>`;
+  if(st==="sweater") s+=`<path d="M88,101 q12,9 24,0" fill="none" stroke="${sh}" stroke-width="4" stroke-linecap="round"/><path d="M72,160 q28,9 56,0" fill="none" stroke="${sh}" stroke-width="5"/>`;
+  if(st==="stripe") s+=`<g stroke="${o.stripe||"#fff"}" stroke-width="4" opacity=".9"><path d="M77,116 q23,-6 46,0"/><path d="M76,130 q24,-5 48,0"/><path d="M75,144 q25,-4 50,0"/><path d="M74,158 q26,-3 52,0"/></g>`;
+  if(o.graphic) s+=o.graphic;
+  return s+shadow;
+}
+function fig(o){
+  const skin=SKIN[o.skin||"a"], bottom=o.bottom||"#2f3440", shoe=o.shoes||"#22252b";
+  const la=o.la||[66,140,70,166], ra=o.ra||[134,140,130,166], ll=o.ll||[87,202,86,232], rl=o.rl||[113,202,114,232];
+  const [hb,hf]=HAIR[o.hair||"short"](o.hairCol||"#3a2a20"), short=o.sleeve==="short";
+  const long=o.style==="dress"||o.style==="coat", skirt=o.style==="dress";
+  const legs=leg(90,ll,bottom,shoe,-1,skirt?skin:null)+leg(110,rl,bottom,shoe,1,skirt?skin:null);
+  const hips=skirt?"":`<path d="M71,164 q29,9 58,0 l2,14 q-31,8 -62,0z" fill="${bottom}"/>`;
+  const armCol=o.armCol||o.top;
+  const armL=arm(79,111,la,armCol,skin,short), armR=arm(121,111,ra,armCol,skin,short);
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="${o.label||""}">
+   <circle cx="100" cy="122" r="96" fill="${o.bg||"#eee"}"/>${o.back||""}
+   <ellipse cx="100" cy="${o.jump?244:240}" rx="${o.jump?34:48}" ry="6" fill="#000" opacity=".14"/>
+   ${hb}${o.behind||""}${legs}${hips}${o.armsBack?armL+armR:""}${torso(o)}${o.armsBack?"":armL+armR}
+   <rect x="93" y="88" width="14" height="18" rx="5" fill="${shade(SKIN[o.skin||"a"],.88)}"/>${o.style==="turtle"?`<rect x="88" y="91" width="24" height="15" rx="6" fill="${o.top}"/>`:""}${o.style==="hoodie"?`<path d="M80,104 q20,-14 40,0 q-20,10 -40,0z" fill="${shade(o.top,.8)}"/>`:""}
+   <circle cx="74" cy="72" r="5.5" fill="${skin}"/><circle cx="126" cy="72" r="5.5" fill="${skin}"/><circle cx="100" cy="68" r="27" fill="${skin}"/><path d="M110,42 a27,27 0 0 1 0,52 a34,34 0 0 0 0,-52z" fill="#000" opacity=".06"/>
+   ${o.beard?`<path d="M75,74 q2,26 25,26 q23,0 25,-26 q-8,14 -25,14 q-17,0 -25,-14z" fill="${o.hairCol}"/>`:""}${hf}${face(o.face)}${o.acc||""}${o.front||""}</svg>`;
+}
+/* small drawing helpers for props and backdrops */
+const star=(x,y,r,c,o=1)=>{let p="";for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.38:r;p+=(x+q*Math.cos(a)).toFixed(1)+","+(y+q*Math.sin(a)).toFixed(1)+" ";}return `<polygon points="${p}" fill="${c}" opacity="${o}"/>`;};
+const gear=(x,y,r,c,o=1)=>{let t="";for(let i=0;i<8;i++)t+=`<rect x="${x-r*.16}" y="${y-r*1.22}" width="${r*.32}" height="${r*.5}" rx="1.5" transform="rotate(${i*45} ${x} ${y})"/>`;return `<g fill="${c}" opacity="${o}">${t}<circle cx="${x}" cy="${y}" r="${r}"/></g><circle cx="${x}" cy="${y}" r="${r*.42}" fill="#fff" opacity="${o*.7}"/>`;};
+const note=(x,y,c)=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="5" ry="4" transform="rotate(-20 ${x} ${y})"/><rect x="${x+3.5}" y="${y-18}" width="2.2" height="18"/><path d="M${x+3.5},${y-18} q9,2 9,10 q-3,-5 -9,-4z"/></g>`;
+const heart=(x,y,s,c,o=1)=>`<path d="M${x},${y+s*.9} l${-s},${-s} a${s*.56},${s*.56} 0 0 1 ${s},${-s*.62} a${s*.56},${s*.56} 0 0 1 ${s},${s*.62}z" fill="${c}" opacity="${o}"/>`;
+const glasses=(sq)=>sq?`<rect x="81" y="63" width="17" height="13" rx="3" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="2.2"/><rect x="102" y="63" width="17" height="13" rx="3" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="2.2"/><path d="M98,68 h4 M81,68 l-6,-2 M119,68 l6,-2" stroke="${INK}" stroke-width="2.2"/>`:`<circle cx="90" cy="70" r="8.5" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="2.2"/><circle cx="110" cy="70" r="8.5" fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="2.2"/><path d="M98.5,69 h3 M81.5,69 l-6,-2 M118.5,69 l6,-2" stroke="${INK}" stroke-width="2.2"/>`;
+
+
+/* =====================  scene kit, 400 x 210  ===================== */
+const inner=o=>fig(o).replace(/^<svg[^>]*>\s*<circle[^>]*\/>/,"").replace("</svg>","");
+const G="#e3b54a", RED="#c23a3a", INKC="#22252b";
+const S5=(x,y,r,c,o=1)=>{let p="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=(x+q*Math.cos(a)).toFixed(1)+","+(y+q*Math.sin(a)).toFixed(1)+" ";}return `<polygon points="${p}" fill="${c}" opacity="${o}"/>`;};
+const crown=(x,y,k=1,c=G)=>`<path d="M${x-16*k},${y} l${-3*k},${-18*k} l${9*k},${8*k} l${10*k},${-13*k} l${10*k},${13*k} l${9*k},${-8*k} l${-3*k},${18*k}z" fill="${c}" stroke="${INKC}" stroke-width="2" stroke-linejoin="round"/>`;
+const CH={
+ Y:{skin:"b",hair:"short",hairCol:"#2b2224",style:"jacket",top:"#27365e",inner:"#fbfaf7",bottom:"#3a3f4c"},
+ K:{skin:"a",hair:"side",hairCol:"#8a857a",beard:1,style:"coat",top:"#5a3d7a",inner:"#e3b54a",bottom:"#3a2f4a",acc:crown(100,46,1.15)},
+ Q:{skin:"e",hair:"bun",hairCol:"#a8442a",style:"dress",top:"#1f7a5a",belt:"#e3b54a",bottom:"#1f7a5a",shoes:"#7a4a2e",ll:[88,214,87,232],rl:[112,214,113,232]},
+ R:{skin:"c",hair:"slick",hairCol:"#1d1a1c",style:"suit",top:"#7a2630",tie:"#e3b54a",bottom:"#3a2226"},
+ M:{skin:"d",hair:"curly",hairCol:"#1d1a1c",style:"vest",top:"#c79a2e",inner:"#f4f1ea",armCol:"#f4f1ea",tie:"#7a4a2e",bottom:"#4a4036"},
+ S:{skin:"a",hair:"buzz",hairCol:"#3a332c",style:"turtle",top:"#6b7078",bottom:"#3a3f4c"},
+ F:{skin:"e",hair:"long",hairCol:"#c9a24a",style:"sweater",top:"#c2557a",bottom:"#5a3f52"},
+ O:{skin:"b",hair:"spiky",hairCol:"#e6e1d6",beard:1,style:"coat",top:"#6b4a2e",inner:"#d8cfbe",bottom:"#3a332c"}
+};
+const POSE={stand:{},hips:{la:[58,134,80,152],ra:[142,134,120,152]},point:{ra:[146,108,170,92]},open:{la:[54,128,34,114],ra:[146,128,166,114]},up:{ra:[146,104,152,74]},
+ cheer:{la:[56,100,46,68],ra:[144,100,154,68]},think:{ra:[142,136,116,100]},whisper:{ra:[140,112,122,90]},give:{ra:[146,126,168,120]},heart:{la:[66,138,95,132]},
+ stop:{ra:[146,116,162,92]},bowl:{la:[62,138,86,148],ra:[138,138,114,148]},back:{la:[70,140,84,164],ra:[130,140,116,164]},uphip:{la:[58,134,80,152],ra:[146,104,152,74]}};
+const FACE={soft:{brow:"soft",mouth:"soft"},smile:{brow:"up",mouth:"smile"},grin:{brow:"up",mouth:"grin"},smirk:{brow:"soft",mouth:"smirk"},stern:{brow:"down",mouth:"flat"},worry:{brow:"up",mouth:"flat"},
+ shock:{brow:"up",eyes:"wide",mouth:"o"},sly:{brow:"quirk",mouth:"smirk"},calm:{brow:"soft",eyes:"smile",mouth:"smile"},angry:{brow:"down",eyes:"wide",mouth:"o"},wow:{brow:"up",eyes:"wide",mouth:"grin"}};
+const WALK={ll:[84,202,74,232],rl:[116,202,126,232]};
+function P(x,ch,pose,face,o={}){const s=o.s||.74, y0=208-250*s; const spec=Object.assign({},CH[ch],POSE[pose],{face:FACE[face]},o.w?WALK:{},o.x||{});
+  if(o.f) spec.front=(spec.front||"")+o.f; if(o.b) spec.back=o.b; if(o.h) spec.behind=o.h; if(o.a) spec.acc=(spec.acc||"")+o.a;
+  return `<g transform="translate(${o.m?x+200*s:x},${y0}) scale(${o.m?-s:s},${s})"${o.o?` opacity="${o.o}"`:""}>${inner(spec)}</g>`;}
+const mini=(x,y,c,s,hc,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-13,34 q0,-22 13,-22 q13,0 13,22z" fill="${c}"/><circle r="9.5" fill="${s}"/><path d="M-9,-2 q9,-12 18,0 q-9,-5 -18,0z" fill="${hc}"/></g>`;
+const crowd=(x,y)=>mini(x,y,"#6a7f9a","#f3cfae","#3a2a20")+mini(x+28,y+10,"#9a6a5a","#b97d54","#1d1a1c")+mini(x+56,y,"#7f8f5a","#f8dcc6","#7a4a2e");
+const bub=(x,y,w,t,c,tc,d)=>`<rect x="${x}" y="${y}" width="${w}" height="28" rx="12" fill="${c}"/><path d="M${x+(d>0?w-24:14)},${y+26} l${d*7},11 l2,-12z" fill="${c}"/><text x="${x+w/2}" y="${y+19}" font-size="13" font-weight="800" text-anchor="middle" fill="${tc}" font-family="system-ui,sans-serif">${t}</text>`;
+const scrib=(x,y,w,hh,c,d)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="14" fill="${c}"/><path d="M${x+(d>0?w-26:16)},${y+hh-2} l${d*7},12 l2,-13z" fill="${c}"/><path d="M${x+10},${y+hh/2} q6,-12 12,0 q6,12 12,0 q6,-12 12,0 q6,12 12,0${w>80?" q6,-12 12,0 q6,12 12,0":""}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+const sword=(x,y,r,c="#cfd4da")=>`<g transform="translate(${x},${y}) rotate(${r})"><path d="M-3,-4 v-44 l3,-8 l3,8 v44z" fill="${c}" stroke="${INKC}" stroke-width="1.6"/><rect x="-11" y="-5" width="22" height="5" rx="2" fill="${G}" stroke="${INKC}" stroke-width="1.4"/><rect x="-2.5" y="0" width="5" height="12" fill="#7a4a2e"/></g>`;
+const coin=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${G}" stroke="${INKC}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#b98a2e" stroke-width="1.5"/>`;
+const bag=(x,y)=>`<path d="M${x-12},${y+16} q-6,-18 6,-24 h12 q12,6 6,24z" fill="#b98a5c" stroke="${INKC}" stroke-width="2"/><path d="M${x-7},${y-8} h14" stroke="${INKC}" stroke-width="3" stroke-linecap="round"/>`+coin(x,y+6,5);
+const gift=(x,y)=>`<rect x="${x-14}" y="${y-10}" width="28" height="22" rx="2" fill="${G}" stroke="${INKC}" stroke-width="2"/><rect x="${x-3}" y="${y-10}" width="6" height="22" fill="${RED}"/><path d="M${x},${y-10} q-10,-12 -13,-3 q2,5 13,3 q10,-12 13,-3 q-2,5 -13,3z" fill="${RED}" stroke="${INKC}" stroke-width="1.4" stroke-linejoin="round"/>`;
+const flag=(x,y,c,hh=46)=>`<rect x="${x}" y="${y-hh}" width="3" height="${hh}" fill="#5a3d2a"/><path d="M${x+3},${y-hh} h26 l-6,8 l6,8 h-26z" fill="${c}" stroke="${INKC}" stroke-width="1.4" stroke-linejoin="round"/>`;
+const key=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round"><circle cx="0" cy="-14" r="9"/><path d="M0,-5 v30 M0,14 h9 M0,24 h7"/></g>`;
+const clock=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fbfaf7" stroke="${INKC}" stroke-width="2.5"/><path d="M${x},${y-r*.6} v${r*.6} l${r*.45},${r*.25}" fill="none" stroke="${INKC}" stroke-width="2.5" stroke-linecap="round"/>`;
+const hourglass=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-10,-18 h20 l-8,16 l8,16 h-20 l8,-16z" fill="#fbfaf7" stroke="${INKC}" stroke-width="2" stroke-linejoin="round"/><path d="M-5,-15 h10 l-5,10z M-7,13 h14 l-7,-9z" fill="${G}"/><path d="M-12,-18 h24 M-12,14 h24" stroke="${INKC}" stroke-width="3" stroke-linecap="round"/></g>`;
+const sheep=(x,y)=>`<g fill="#f2efe8" stroke="#b9b2a6" stroke-width="1"><circle cx="${x}" cy="${y}" r="11"/><circle cx="${x+12}" cy="${y-3}" r="10"/><circle cx="${x+22}" cy="${y+2}" r="10"/></g><ellipse cx="${x-9}" cy="${y-2}" rx="6" ry="7" fill="#3d3530"/><path d="M${x+2},${y+10} v9 M${x+18},${y+10} v9" stroke="#3d3530" stroke-width="3"/>`;
+const mask=(x,y,happy)=>`<path d="M${x-22},${y-22} q22,-10 44,0 q4,34 -22,48 q-26,-14 -22,-48z" fill="#fbfaf7" stroke="${INKC}" stroke-width="2"/><path d="M${x-13},${y-8} q5,-5 10,0 M${x+3},${y-8} q5,-5 10,0" fill="none" stroke="${INKC}" stroke-width="2.4" stroke-linecap="round"/><path d="M${x-9},${y+8} q9,${happy?10:-8} 18,0" fill="none" stroke="${RED}" stroke-width="2.6" stroke-linecap="round"/>`;
+const target=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fbfaf7" stroke="${INKC}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.66}" fill="${RED}"/><circle cx="${x}" cy="${y}" r="${r*.33}" fill="#fbfaf7"/>`;
+const arrow=(x1,y1,x2,y2,c=INKC,w=3)=>{const a=Math.atan2(y2-y1,x2-x1);return `<path d="M${x1},${y1} L${x2},${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2},${y2} l${(-11*Math.cos(a-.45)).toFixed(1)},${(-11*Math.sin(a-.45)).toFixed(1)} M${x2},${y2} l${(-11*Math.cos(a+.45)).toFixed(1)},${(-11*Math.sin(a+.45)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;};
+const spot=(x,w)=>`<path d="M${x},0 l${-w},208 h${w*2}z" fill="#ffe9a8" opacity=".28"/>`;
+const rain=(x,y)=>`<g fill="#7a7f8a"><circle cx="${x}" cy="${y}" r="13"/><circle cx="${x+16}" cy="${y-7}" r="16"/><circle cx="${x+34}" cy="${y}" r="13"/><rect x="${x}" y="${y}" width="34" height="13"/></g><g stroke="#6aa0d8" stroke-width="2.5" stroke-linecap="round"><path d="M${x},${y+20} l-3,9 M${x+12},${y+22} l-3,9 M${x+24},${y+20} l-3,9 M${x+36},${y+22} l-3,9"/></g>`;
+const throne=(x,y)=>`<rect x="${x-22}" y="${y-74}" width="44" height="74" rx="6" fill="#7a2630" stroke="${INKC}" stroke-width="2"/><rect x="${x-28}" y="${y-30}" width="56" height="30" rx="4" fill="#9a3640" stroke="${INKC}" stroke-width="2"/><circle cx="${x-22}" cy="${y-76}" r="5" fill="${G}"/><circle cx="${x+22}" cy="${y-76}" r="5" fill="${G}"/>`;
+const tower=(x,y,w,hh)=>`<path d="M${x},${y} v${-hh} h${w/5} v10 h${w/5} v-10 h${w/5} v10 h${w/5} v-10 h${w/5} v${hh}z" fill="#9aa0a8" stroke="${INKC}" stroke-width="2" stroke-linejoin="round"/><g stroke="#6b7078" stroke-width="1.5"><path d="M${x},${y-hh*.33} h${w} M${x},${y-hh*.66} h${w} M${x+w/3},${y} v${-hh*.33} M${x+w*.66},${y-hh*.33} v${-hh*.33}"/></g>`;
+const glove=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#b9b2a6" stroke-width="1.5"/>`;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const scn=(inner,bg="#f1ede2",gr="#ddd6c4")=>`<svg viewBox="0 0 400 210"><rect width="400" height="210" fill="${bg}"/><rect y="200" width="400" height="10" fill="${gr}"/>${inner}</svg>`;
+const acc=(box,items)=>items.forEach(c=>{const d=el('div','acc',`<button>${c[0]}<span><h3>${c[1]}</h3>${c[3]?`<small>${c[3]}</small>`:''}</span><span class="pm">+</span></button><div class="body">${c[2]}</div>`);d.querySelector('button').onclick=()=>d.classList.toggle('open');$(box).appendChild(d)});
+const cards=(box,items)=>items.forEach(c=>{const b=el('button','card'+(c[4]?' wide':''),`<div class="scene">${c[0]}</div><h3>${c[1]}</h3><small>${c[2]}</small><div class="x">${c[3]}</div>`);b.onclick=()=>b.classList.toggle('open');$(box).appendChild(b)});
+const NO=n=>`<span class="no">${n}</span>`,TG=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const rocket=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M0,-34 q16,16 12,44 h-24 q-4,-28 12,-44z" fill="#fbfaf7" stroke="${INKC}" stroke-width="2"/><circle cy="-8" r="5" fill="#6aa0d8" stroke="${INKC}" stroke-width="1.5"/><path d="M-12,6 l-10,12 l10,-2z M12,6 l10,12 l-10,-2z" fill="${RED}" stroke="${INKC}" stroke-width="1.5"/><path d="M-7,12 q7,26 14,0z" fill="#f08a3c"/><path d="M-3,12 q3,14 6,0z" fill="#ffe08a"/></g>`;
+const heartS2=(x,y,k=1,c=RED)=>`<path transform="translate(${x},${y}) scale(${k})" d="M0,6 q-14,-12 -8,-20 q5,-6 8,2 q3,-8 8,-2 q6,8 -8,20z" fill="${c}" stroke="${INKC}" stroke-width="1.4"/>`;
+
+
+const eyeTop=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-22,0 q22,-18 44,0 q-22,18 -44,0z" fill="#fff" stroke="${INKC}" stroke-width="2.2"/><circle r="7" fill="#3ddc97" stroke="${INKC}" stroke-width="1.5"/><circle r="3" fill="${INKC}"/></g>`;
+const dot=(x,y,c="#9aa0a8")=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
+[["1","People already build simulations: stories, films, games, role-play. They keep getting more convincing. One day they may be good enough that the people inside do not know."],
+ ["2","Our descendants might simulate worlds like ours, with people in them who believe they are living in the original. So none of us can be sure we are not among them."],
+ ["3","The richer and longer-lasting our descendants become, and the more they enjoy simulating their past, the more simulated people like us there will be compared with real ones. That raises the odds for each of us."],
+ ["4","You do not need a clue or a glitch for this to matter. A good decision weighs outcomes across every world you might be in. If some of those worlds are simulations, and things work differently there, that belongs in the sum."],
+ ["5","To say anything useful we then need two things: a meaning for \"should\", and a guess about what sorts of simulations our descendants would run. He supplies both."]
+].forEach(s=>{const d=el('div','step',`<b>${s[0]}</b><p>${s[1]}</p>`);$('#steps').appendChild(d)});
+cards('#kgrid',[
+ [scn(P(20,"O","think","soft",{f:`<circle cx="182" cy="84" r="13" fill="#bfe3ef" fill-opacity=".5" stroke="${INKC}" stroke-width="3"/><path d="M172,93 l-6,6" stroke="${INKC}" stroke-width="4" stroke-linecap="round"/>`})+`<rect x="230" y="70" width="130" height="110" rx="6" fill="#fff" stroke="${INKC}" stroke-width="2.5"/>`+mini(262,110,"#6a7f9a","#f3cfae","#3a2a20",.8)+mini(296,120,"#9a6a5a","#b97d54","#1d1a1c",.8)+mini(330,108,"#7f8f5a","#f8dcc6","#7a4a2e",.8)),"For research","To learn what happened","Historians might rerun the past to see how events unfolded, or how they would have gone with something changed. These would aim at accuracy."],
+ [scn(spot(200,70)+P(126,"Q","cheer","wow")+P(-10,"K","hips","smile",{s:.6})+P(270,"M","open","grin",{s:.6,m:1})+S5(80,40,6,G)+S5(320,50,6,G)),"For entertainment","To have a good time","Hanson thinks this is the larger share. His example is a party where a guest gets to play a famous historical figure. Stories today are chosen for drama, not accuracy, and he expects the same later."],
+ [scn(P(10,"Y","stand","soft",{s:.7})+mini(190,150,"#6a7f9a","#f3cfae","#3a2a20",1.2)+mini(240,160,"#9a6a5a","#b97d54","#1d1a1c",1)+mini(286,166,"#b9bfc9","#ddd","#aaa",.8)+dot(326,176)+dot(346,180)+dot(366,176)+dot(384,182)),"Limited, not complete","Detail where it matters","Simulating a whole universe faithfully is costly. A cheaper one renders finely near the focus and coarsely elsewhere, the way an engineer models an aircraft wing in detail and the rest of the plane roughly."],
+ [scn(P(30,"Y","hips","smile")+`<g opacity=".55">${mini(230,150,"#b9bfc9","#ddd","#aaa",1.1)+mini(270,160,"#b9bfc9","#ddd","#aaa",1.1)+mini(310,150,"#b9bfc9","#ddd","#aaa",1.1)+mini(350,160,"#b9bfc9","#ddd","#aaa",1.1)}</g>`+scrib(236,70,110,36,"#9aa0a8",-1)),"Bounded, with stand-ins","Edges in space and time","A party simulation might cover the building and the view from it and nothing beyond. People at the edges could be generated from statistics, reused from stored records, or be simple routines that move and mutter. Walk away, and a fresh crowd might be swapped in along the street."]
+]);
+const DL=[
+ [()=>scn(P(40,"Y","open","smile")+P(214,"F","heart","smile",{m:1})+S5(200,40,7,G)),"Full detail. The people here are complete, with inner lives. If anyone in the simulation matters, they do."],
+ [()=>scn(P(10,"Y","stand","soft",{s:.6})+mini(210,150,"#6a7f9a","#f3cfae","#3a2a20",1.3)+mini(270,156,"#9a6a5a","#b97d54","#1d1a1c",1.3)+mini(330,150,"#7f8f5a","#f8dcc6","#7a4a2e",1.3)),"Less detail. Recognisable people, drawn more simply. Perhaps real, perhaps sketched in."],
+ [()=>scn(P(0,"Y","stand","soft",{s:.5})+`<g opacity=".6">${[0,1,2,3,4].map(i=>mini(170+i*46,160+(i%2)*8,"#b9bfc9","#ddd","#aaa",1)).join('')}</g>`),"Stand-ins. Figures generated from statistics or reused from a cache, enough to fill a street."],
+ [()=>scn(P(-6,"Y","stand","soft",{s:.44})+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>dot(150+(i%6)*40,150+Math.floor(i/6)*24)).join('')),"Dots. A population that exists only as numbers. This is why Hanson says distant people may count for less: they may not really be there."]
+];
+function drawD(){const v=+$('#ds').value;$('#dscene').innerHTML=DL[v][0]();$('#dtxt').textContent=DL[v][1]}$('#ds').oninput=drawD;drawD();
+const R=(sc,t,s,why,catchy)=>[sc,t,s,`<b>Why.</b> ${why}<br><br><b>The catch.</b> ${catchy}`];
+cards('#rgrid',[
+ R(scn(S5(320,50,24,G)+hourglass(60,170,1.4)+P(126,"Y","cheer","grin")+`<g opacity=".35">${mini(330,160,"#b9bfc9","#ddd","#aaa")+mini(366,166,"#b9bfc9","#ddd","#aaa")}</g>`),"1. Live more for today, and care less about distant others","Discount the far future","Most simulations stop well before the far future arrives. If yours might, long-range concerns such as saving for retirement lose some value. And people far from the centre of the story may be the thinly drawn kind.","He says \"all else equal\". If you are in the original world this advice costs you and others a great deal. It is the most criticised line in the essay."),
+ R(scn(`<rect x="250" y="60" width="90" height="120" rx="8" fill="#22252b" stroke="${INKC}" stroke-width="2"/><rect x="278" y="84" width="34" height="60" rx="6" fill="#6b7078"/><rect x="282" y="88" width="26" height="26" rx="4" fill="#3ddc97"/><text x="295" y="166" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">ON</text>`+P(30,"Y","whisper","sly",{x:{ra:[140,116,108,90]},f:`<path d="M108,90 v-12" stroke="#e0aa80" stroke-width="5.5" stroke-linecap="round"/>`})+bub(150,26,42,"shh",INKC,"#fff",-1)),"2. Do not get the simulation switched off","Mind what the watchers would end","If a simulation is stopped once the people in it become convinced they are simulated, then spreading that conviction is risky.","He adds that it could cut the other way: a world where too few people raise the idea might be the less interesting one. So the right amount is unclear."),
+ R(scn(`<path d="M220,180 H370 M220,180 V60" stroke="${INKC}" stroke-width="2.5"/><path d="M226,170 q50,-10 70,-50 t70,-56" fill="none" stroke="#2f7d5a" stroke-width="4"/>`+coin(250,196,7)+coin(266,196,7)+coin(258,186,7)+P(30,"Y","point","smile")),"3. Help your world look like it will become rich","Resemble the past of a wealthy future","Descendants are most likely to simulate what looks like their own history. Only wealthy, long-lived descendants can afford many simulations. So a world on track to become that kind of future is the kind that gets run.","It is a statement about which worlds get simulated more than something one person can do much about."),
+ R(scn(spot(200,90)+`<rect x="130" y="196" width="140" height="10" fill="#7a4a2e"/>`+P(126,"Y","up","stern",{f:flag(150,74,RED,36)})+crowd(14,150)+crowd(300,150)),"4. Get close to pivotal events","Expect to be near the action","People prefer to simulate turning points and the people in them. If you are simulated, the events around you are more likely than chance to be the ones that mattered. Taking part in them, and helping them go on, keeps your stretch of history worth running.","It can flatter anyone into thinking their own moment is the hinge of history."),
+ R(scn(spot(200,70)+P(126,"F","cheer","wow")+S5(110,36,7,G)+S5(290,44,7,G)+S5(80,90,5,"#fff")+crowd(300,154)),"5. Be entertaining","Give them a story worth watching","If most simulations are run for enjoyment, then the funny, the heroic, the strange and the dramatic are what keep one going. Tastes change, so he suggests aiming at qualities that hold across audiences. He notes that even a martyr's end makes a compelling story.","You are guessing at the taste of an audience you cannot see."),
+ R(scn(P(30,"Y","give","smile",{f:gift(170,104)})+P(214,"K","hips","smile",{m:1})+S5(196,60,6,G)),"6. Keep the famous people around you happy and interested in you","The guest may be playing them","If a visitor from the future is playing a well-known figure and will end the session when it stops being fun, then the people near that figure survive by keeping it enjoyable, and by staying interesting themselves.","Indistinguishable from ordinary social climbing."),
+ R(scn(eyeTop(200,26)+P(30,"Y","give","smile",{f:heartS2(172,112,1.6)})+P(214,"F","heart","smile",{m:1})+S5(200,70,6,G)),"7. Live a praiseworthy life","Someone may be keeping score","Some descendants may enjoy playing the judge, rewarding and punishing the people in their simulations. Living in a way they would admire is a sensible hedge.","Nobody knows their standards, and Hanson remarks that moralisers are often inconsistent. This rule also pulls against rule 1.")
+]);
+const PB=[[0,1,"Ignore it","At this level the idea should change nothing. Live as if this is the only world, because for you it is."],[1,10,"A footnote","Small weight. Hanson's advice only tips choices that were otherwise evenly balanced. Being interesting and praiseworthy cost little either way."],[10,50,"A real consideration","Enough to matter at the margins: slightly less sacrificed for a very distant future, slightly more attention to living well now. The rules that cost nothing in the real world are the safe ones to follow."],[50,90,"The main hypothesis","Now the essay becomes a manual. The risk is the first rule: caring less about others is very costly if you turn out to be wrong, and arguably wrong even if you are right."],[90,101,"Taken as fact","Hanson's reasoning is only about tendencies. Even at certainty you would not know what your simulators want, so most of ordinary life and ordinary ethics still stands."]];
+function drawP(){const v=+$('#ps').value;$('#pv').textContent=v+'%';const b=PB.find(x=>v>=x[0]&&v<x[1]);$('#pt').textContent=b[2];$('#pp').textContent=b[3]}$('#ps').oninput=drawP;drawP();
+acc('#cavlist',[
+ [NO(1),"We know only tendencies","<p>Without specific clues you cannot learn the purpose or design of your own simulation. All that can be said is what simulations in general tend to be like.</p>"],
+ [NO(2),"Our descendants may not be like us","<p>The whole argument reasons by analogy from today's entertainment and research. Future tastes and motives could differ in ways nobody can predict.</p>"],
+ [NO(3),"How long simulations run is uncertain","<p>The advice to live for today depends on simulations usually being short. He admits he does not know their typical length.</p>"],
+ [NO(4),"It is all conditional","<p>Every rule is weighted by how probable you think simulation is, and assumes the different kinds of simulation mostly push in the same direction.</p>"]
+]);
+acc('#clist',[
+ [TG("Strength"),"It asks the useful question","<p>Whether we are simulated may never be settled. What to do about the possibility can be reasoned about today, and Hanson was early in doing so.</p>"],
+ [TG("Strength"),"Honest about its assumptions","<p>The premises are laid out one by one, so a reader can see exactly which one to reject.</p>"],
+ [TG("Strength"),"Most of the advice is harmless","<p>Be interesting, take part in events that matter, live admirably. These are good advice in any world.</p>"],
+ [TG("Objection","r"),"\"Care less about others\"","<p>The step most readers resist. If the people around you have experiences, their being simulated does not make their suffering less real. Hanson's claim rests on distant people being hollow stand-ins, which is a guess. Acting on it and being wrong is a serious moral cost.</p>"],
+ [TG("Objection","r"),"It cannot be tested","<p>No observation is offered that would tell a simulated world from an original one. Critics say advice built on an untestable premise is closer to theology than to economics, and some of the rules, such as pleasing an unseen judge, look a lot like religion.</p>"],
+ [TG("Objection","r"),"The simulators are imagined as us","<p>Parties, celebrity role-play and a taste for drama are our entertainments. Beings able to simulate minds might want something we cannot guess.</p>"],
+ [TG("Objection","r"),"The rules pull against each other","<p>Live for today and be praiseworthy. Do not spread the idea, but not too few should raise it. The essay admits these tensions and does not resolve them.</p>"],
+ [TG("Dispute","g"),"Should we even look?","<p>A later line of argument, from the philosopher Preston Greene, suggests that discovering we are simulated could itself lead the simulators to end the run. That would make testing the idea a risk, and it gives rule 2 a sharper edge.</p>"],
+ [TG("Dispute","g"),"Does it matter at all?","<p>Others hold that a simulated world is a real world to those inside it, with real relationships and real stakes. On that view the right way to live in a simulation is the same as the right way to live.</p>"]
+]);
+
+</script></body></html>
