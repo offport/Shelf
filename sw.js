@@ -1,7 +1,7 @@
 /* Shelf offline support. The shelf page saves every book into the cache below when "Save offline" is pressed;
    this worker answers from that cache when there is no connection. Online, the network copy wins (and replaces
    the saved one), so a book that was rebuilt shows up without anything to clear. */
-const CACHE = "shelf-v1";
+const CACHE = "shelf-v2";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));

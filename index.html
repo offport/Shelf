@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shelf</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Shelf">
 <meta name="theme-color" content="#f1ede4">
 <style>
@@ -247,7 +247,7 @@ if(hit){hit._el.scrollIntoView({block:"center"}); hit._el.classList.add("flash")
   const btn=$("offline");
   if(!("serviceWorker" in navigator)||!("caches" in window)||!/^https?:$/.test(location.protocol)) return;
   navigator.serviceWorker.register("sw.js").catch(()=>{});
-  const CACHE="shelf-v1", files=["./","index.html","favicon.svg","apple-touch-icon.png",...ALL.map(hrefOf)], sig=ALL.map(b=>b.id).join("|");
+  const CACHE="shelf-v2", files=["./","index.html","favicon.svg","apple-touch-icon.png",...ALL.map(hrefOf)], sig=ALL.map(b=>b.id).join("|");
   const show=(s,text,tip)=>{btn.dataset.s=s; btn.textContent=text; btn.disabled=s==="busy"; if(tip) btn.title=tip;};
   const idle=()=>show("none","Save offline","Save every book on this device, so the shelf opens with no connection");
   const done=()=>show("done","✓ Offline",`All ${ALL.length} pages are saved on this device and open with no connection. Press to save them again.`);
