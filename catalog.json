@@ -483,9 +483,9 @@
    "source": "How to Live in a Simulation.html",
    "added": "2026-12-04",
    "cover": {
-    "bg": "#0a0e13",
-    "fg": "#e4efe8",
-    "line": "#3ddc97"
+    "bg": "#070a07",
+    "fg": "#e6efe3",
+    "line": "#4be23a"
    },
    "bar": {
     "bg": "var(--bg)",
